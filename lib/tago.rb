@@ -98,7 +98,7 @@ class Float
     elsif s < 1
       format('%dms', s * 1000)
     elsif s < 10
-      ms = Integer(s * 1000 % 1000)
+      ms = (Rational(s.to_s) * 1000).floor % 1000
       if args.include?(:round) || args.include?(:short) || ms.zero?
         format('%ds', s)
       else
