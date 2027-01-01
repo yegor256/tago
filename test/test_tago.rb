@@ -72,6 +72,22 @@ class TestTago < Minitest::Test
     assert_equal('3y4mo', ((3.0 * 365 * 24 * 60 * 60) + (120 * 24 * 60 * 60)).seconds)
   end
 
+  def test_decimal_millisecond
+    assert_equal('1s1ms', 1.001.seconds)
+  end
+
+  def test_negative_decimal_millisecond
+    assert_equal('1s1ms', -1.001.seconds)
+  end
+
+  def test_fractional_millisecond_truncation
+    assert_equal('1s1ms', 1.0019.seconds)
+  end
+
+  def test_short_decimal_millisecond
+    assert_equal('1s', 1.001.seconds(:short))
+  end
+
   def test_round_formatting
     assert_equal('500ms', 0.5.seconds(:round))
     assert_equal('9s', 9.444.seconds(:round))
